@@ -1,0 +1,29 @@
+[package]
+name = "locus-notes"
+version = "1.0.0"
+edition = "2024"
+description = "Local-first Markdown notebook for Windows"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "x11", "persistence"] }
+egui_extras = { version = "0.31.1", default-features = false, features = ["image"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+percent-encoding = "2"
+pulldown-cmark = { version = "0.13", default-features = false }
+regex = "1"
+rfd = { version = "0.15", default-features = true }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+walkdir = "2"
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[build-dependencies]
+winresource = "0.1.23"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
